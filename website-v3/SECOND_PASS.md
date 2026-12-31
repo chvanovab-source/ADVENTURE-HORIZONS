@@ -27,3 +27,5 @@
 
 - [x] YACHT FLAG DECISION MATRIX V1.0: фирменный XLSX без макросов, 10 листов, RU/EN/ES, 10 юрисдикций, 44 критерия (18 критических), 440 индивидуальных записей, источник/дата/вывод, сравнение расходов, панель статусов; скачивание с Flags. Рабочая форма исследования, не готовая правовая база.
 - [ ] Снять авторский ролик «Флаги, флаги…», связать YouTube и страницу; пройти юридическую верификацию реестров, ставок и индивидуальных сценариев.
+- [x] REFIT LAB: owner-side deliverables at all four stages, quote normalization (2–8 offers, excluded work, contingency, comparison, CSV), EVA demonstration outputs and Digital Passport local service dates/intervals, history, JSON import/export and confirmation before reset/delete. RU/EN/ES.
+- [ ] Before commercial launch: independently validate methodology, confirm agreements and service scope, develop protected accounts and document storage, actual project history and contractor coordination, obtain permission for published EVA evidence. Prototype only: no transmission, live quotes, or authenticated passport.
