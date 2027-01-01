@@ -15,4 +15,5 @@ function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;i
 for(const [date,title,desc] of d.steps){const a=el('article','','event');a.append(el('div',date,'date'),el('h3',title),el('p',desc));$('timeline').append(a)}
 for(const [title,desc] of d.values){const a=el('article','','value');a.append(el('h3',title),el('p',desc));$('values').append(a)}
 for(const [title,id] of d.links){const a=el('a',title,'link');a.href='../'+id+'/index.html?lang='+lang;$('links').append(a)}$('contact').href=home+'#contact';$('contact').textContent=lang==='ru'?'Контакты':lang==='es'?'Contacto':'Contact';
-</script></body></html>
+</script><script src="../analytics.js" data-section="about"></script>
+</body></html>
