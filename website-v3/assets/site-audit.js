@@ -26,10 +26,11 @@ document.querySelectorAll('.lang [data-lang]').forEach(a=>{const code=a.dataset.
 let dirs=['first-step','charter','academy','adventures','destinations','ownership','ownership/flags','refit','support','tools','tools/checklists','market-insights','second-shore','about'];
 const section=document.createElement('section');section.className='ah-sitemap';const inner=document.createElement('div');inner.className='ah-sitemap-inner';const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=l.map;details.append(summary);const links=document.createElement('nav');links.className='ah-sitemap-links';links.setAttribute('aria-label',l.mapName);
 function addLink(dir,label){const a=document.createElement('a');a.textContent=label;const url=new URL(dir?dir+'/index.html':'index.html',base);url.searchParams.set('lang',lang);a.href=url.href;if((dir||'home')===page)a.setAttribute('aria-current','page');links.append(a)}
-addLink('',l.home);dirs.forEach((dir,i)=>addLink(dir,l.sections[i]));details.append(links);inner.append(details);const note=document.createElement('p');note.className='ah-preview-note';note.textContent=l.preview;inner.append(note);section.append(inner);
+addLink('',l.home);dirs.forEach((dir,i)=>addLink(dir,l.sections[i]));addLink('partners',({en:'Partner programme',es:'Programa de colaboradores',ru:'Партнёрская программа'})[lang]);details.append(links);inner.append(details);const note=document.createElement('p');note.className='ah-preview-note';note.textContent=l.preview;inner.append(note);section.append(inner);
 const footer=document.querySelector('footer');if(footer)footer.before(section);else document.body.append(section);
 const analyticsConfig=document.createElement('script');analyticsConfig.src=new URL('analytics-config.js',script.src).href;analyticsConfig.async=false;
 const analytics=document.createElement('script');analytics.src=new URL('analytics.js',script.src).href;analytics.dataset.page=page;analytics.async=false;
-document.body.append(analyticsConfig,analytics);
+// MKT-001: load session attribution before analytics; leave all existing page metadata and navigation intact.
+if(window.ahReferral){document.body.append(analyticsConfig,analytics)}else{const referral=document.createElement('script');referral.src=new URL('referral.js',script.src).href;referral.onload=referral.onerror=()=>document.body.append(analyticsConfig,analytics);document.body.append(referral)}
 
 })();
