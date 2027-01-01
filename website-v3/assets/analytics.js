@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const script=document.currentScript,page=script.dataset.page||'home',lang=['en','es','ru'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
-const pages=['home','first-step','charter','academy','adventures','destinations','ownership','ownership/flags','refit','support','tools','tools/checklists','market-insights','second-shore','about'];
+const pages=['home','first-step','charter','academy','adventures','destinations','ownership','ownership/flags','refit','support','tools','tools/checklists','market-insights','second-shore','about','partners'];
 const texts={
 en:{title:'Optional website analytics',text:'Help us improve Adventure Horizons by allowing optional analytics. PostHog receives a random browser identifier, page and action types, and a traffic-source category. No form contents, contact details or session recordings are sent.',yes:'Allow analytics',no:'No thanks',settings:'Analytics settings',allowed:'Analytics allowed',denied:'Analytics off',pending:'Not selected',note:'You can change your choice at any time. All tools and pages work without analytics.'},
 es:{title:'Analítica web opcional',text:'Ayúdanos a mejorar Adventure Horizons con analítica opcional. PostHog recibe un identificador aleatorio del navegador, tipos de páginas y acciones y una categoría de origen del tráfico. No se envían formularios, datos de contacto ni grabaciones de sesiones.',yes:'Permitir analítica',no:'No, gracias',settings:'Preferencias de analítica',allowed:'Analítica permitida',denied:'Analítica desactivada',pending:'Sin seleccionar',note:'Puedes cambiar tu elección en cualquier momento. Todas las herramientas y páginas funcionan sin analítica.'},
@@ -12,11 +12,12 @@ try{const p=localStorage.getItem(prefKey);if(['allow','deny'].includes(p))prefer
 const cfg=window.AH_ANALYTICS_CONFIG,eligible=!!(cfg?.projectToken&&cfg?.apiHost&&cfg.allowedHosts?.includes(location.hostname));
 const events=new Set(['$pageview','$pageleave','section_opened','charter_search_prepared','enquiry_prepared','tool_export_requested','media_opened','first_step_completed']);
 const groups=new Set(['direct','youtube','google','bing','chatgpt','social','referral','internal']);
-const tools=new Set(['charter_checklist','purchase_checklist','professional_checklist','professional_checklist_print','flag_matrix','flag_research','market_matrix','marina_matrix','refit_quote_matrix','digital_passport','seamanship','trip_plan','enquiry_brief']);
+const tools=new Set(['charter_checklist','purchase_checklist','professional_checklist','professional_checklist_print','flag_matrix','flag_research','market_matrix','marina_matrix','refit_quote_matrix','digital_passport','seamanship','trip_plan','route_gpx','enquiry_brief']);
 const media=new Set(['G5tzl2R0vaQ','g90x6JSdTfs','75HIEEKUUjA','owDL9aVh5xI','NcLtSxQmaGg','_AH__cApfvs','ScWeLQVo2BE','Xy66E6nj_s8','article-01-charter-reality.html','article-02-decision-point.html','yacht-review-1.html','yacht-review-2.html','yacht-review-3.html','yacht-review-4.html','yacht-review-5.html','yacht-comparison-1.html','yacht-comparison-2.html','channel']);
 const services=new Set(['charter','academy','adventures','ownership','refit','support','general']);
 let test=new URLSearchParams(location.search).get('ah_test')==='1',openedFromSettings=false;
 function sourceGroup(){
+ if(window.ahReferral?.get())return 'referral';
  let campaign=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
  if(['youtube','youtu.be','youtube.com'].includes(campaign))return 'youtube';
  if(['google','google.com','bing','bing.com','chatgpt','chatgpt.com'].includes(campaign))return campaign.split('.')[0];
@@ -27,8 +28,8 @@ function readSource(){let g=sourceGroup();try{const prior=sessionStorage.getItem
 function eventProps(name,p={}){
  const safe={page_id:pages.includes(page)?page:'home',language:lang,source_group:source,preview:true,test_visit:test};
  if(name==='section_opened'&&pages.includes(p.section_id))safe.section_id=p.section_id;
- if(name==='enquiry_prepared'&&services.has(p.service))safe.service=p.service;
- if(name==='tool_export_requested'&&tools.has(p.tool_id)){safe.tool_id=p.tool_id;if(['csv','xlsx','json','txt','print'].includes(p.format))safe.format=p.format}
+ if(name==='enquiry_prepared'&&services.has(p.service))safe.service=p.service;if(name==='enquiry_prepared'&&p.service==='charter')safe.referral_present=!!window.ahReferral?.get();
+ if(name==='tool_export_requested'&&tools.has(p.tool_id)){safe.tool_id=p.tool_id;if(['csv','xlsx','json','txt','print','gpx'].includes(p.format))safe.format=p.format}
  if(name==='media_opened'&&media.has(p.publication_id))safe.publication_id=p.publication_id;
  if(name==='media_opened'&&['video','article','channel'].includes(p.format))safe.format=p.format;
  return safe
@@ -98,3 +99,4 @@ document.addEventListener('click',e=>{
 },true);
 if(preference==='allow')init()
 })();
+
