@@ -89,4 +89,5 @@ get('crewForm').addEventListener('submit',e=>{e.preventDefault();const rows=[...
 get('handoverCrew').onclick=()=>{get('handoverResult').hidden=false;get('handoverCrew').disabled=true;get('closeCharter').disabled=false;get('closedNote').hidden=true;stage(4);get('handoverResult').scrollIntoView({block:'nearest'})};
 get('closeCharter').onclick=()=>{stage(5);get('closeCharter').disabled=true;get('closedNote').hidden=false};
 get('downloadCrew').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([crewBrief],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='adventure-horizons-crew-list-DEMO.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-</script></body></html>
+</script><script src="../analytics.js" data-section="charter"></script>
+</body></html>

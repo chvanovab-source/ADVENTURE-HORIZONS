@@ -28,4 +28,5 @@ d.cards.forEach(([tag,title,desc,who],i)=>{const a=element('article','','trip'),
 for(const [title,desc] of d.areas){const a=element('article','','area');a.append(element('h3',title),element('p',desc));$('areas').append(a)}
 let brief='';$('requestForm').addEventListener('input',()=>{$('summary').classList.remove('open')});$('requestForm').addEventListener('submit',e=>{e.preventDefault();const fields=ids.map(id=>[d[id],$(id).tagName==='SELECT'?$(id).selectedOptions[0].textContent:$(id).value.trim()]).filter(([,v])=>v);$('rows').replaceChildren();for(const [k,v] of fields)$('rows').append(element('dt',k),element('dd',v));brief=['ADVENTURE HORIZONS — ADVENTURES',...fields.map(([k,v])=>k+': '+v),'',d.prototype].join('\n');$('summary').classList.add('open');$('copyStatus').textContent='';$('summary').focus()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(brief);$('copyStatus').textContent=d.copied}catch{$('copyStatus').textContent=d.copyFail}};$('download').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='adventure-horizons-adventures.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-</script></body></html>
+</script><script src="../analytics.js" data-section="adventures"></script>
+</body></html>

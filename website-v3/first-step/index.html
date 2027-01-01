@@ -23,4 +23,5 @@ $('quizForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormD
 const head=el('div','','format-head');for(const c of d.columns)head.append(el('span',c));$('formats').append(head);for(const [title,desc,consider,label,id] of d.cards){const row=el('article','','format-row'),a=el('a',label);a.href=url(id);row.append(el('h3',title),el('p',desc),el('p',consider),a);$('formats').append(row)}
 for(const [title,desc] of d.costs){const a=el('article','','cost');a.append(el('h3',title),el('p',desc));$('costs').append(a)}
 for(const [q,a] of d.faq){const det=el('details');det.append(el('summary',q),el('p',a));$('faq').append(det)}
-</script></body></html>
+</script><script src="../analytics.js" data-section="first-step"></script>
+</body></html>
