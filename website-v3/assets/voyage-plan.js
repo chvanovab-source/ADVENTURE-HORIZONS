@@ -17,7 +17,7 @@ const label=id=>$(id)?.closest('label')?.querySelector('span')?.textContent||'';
 const value=id=>{const x=$(id);return x?.selectedOptions?.[0]?.textContent||x?.value||t.notSet};
 const txt=id=>$(id)?.textContent?.trim()||'';
 const fmt=x=>new Intl.NumberFormat(lang,{minimumFractionDigits:1,maximumFractionDigits:1}).format(x);
-const geo=(p,marina=false)=>'https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:(marina?'marina near ':'')+p.lat+','+p.lon});
+const geo=(p,marina=false)=>marina?'https://www.google.com/maps/search/marina/@'+p.lat+','+p.lon+',13z':'https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:p.lat+','+p.lon});
 const dialog=make('dialog','','vp-dialog');dialog.setAttribute('aria-labelledby','vp-title');
 const tools=make('div','','vp-toolbar'), controls=make('div','','vp-buttons'), report=make('article','','vp-report');
 const close=button(t.close,()=>dialog.close()), print=button(t.print,()=>window.print(),'vp-control vp-primary'), gpx=button(t.gpx,()=>window.ahRoutePlanner.exportGpx());
