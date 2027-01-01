@@ -53,4 +53,5 @@ function download(){const content='<?xml version="1.0" encoding="UTF-8"?><gpx ve
 $('pArea').addEventListener('change',()=>seed());$('pBase').addEventListener('change',()=>seed());$('planCharter').addEventListener('click',()=>{try{sessionStorage.setItem('ah-route-handoff-v1',JSON.stringify(points))}catch{}const a=$('planCharter');if(a.hasAttribute('href')){const u=new URL(a.href);u.searchParams.set('route','1');a.href=u.href}});
 new MutationObserver(()=>seed()).observe($('routePlaces'),{childList:true});
 seed();
+window.ahRoutePlanner=Object.freeze({snapshot:()=>({points:points.map(p=>({...p})),legs:points.slice(1).map((p,i)=>distance(points[i],p)),mapEnabled:active}),exportGpx:()=>{if(points.length>1)download()}});
 })();
