@@ -19,22 +19,23 @@ The publicly shareable site is a design/functional prototype, not a transactiona
 | P2 — growth | YouTube campaign links, analytics funnels, SEO content schedule, lead qualification and CRM follow-up. | Marketing attribution tested without collecting personal details into analytics. |
 | P2 — accounts | Yacht Digital Passport, document storage, authenticated owner workspace; scope and security review. | Separate secure backend; prototype local entries not treated as actual records. |
 
-## 3. Analytics design — not active
-PostHog project observed 01.01.2027: Default project, EU ingestion host, IP anonymization enabled, no event received (ingested_event=false). Website source has no PostHog SDK. Do not equate plugin connection with site analytics. Do not put project access credentials in the repository; client config to be wired after consent and scope approval.
+## 3. Analytics implementation — release 32, first live event unverified
+PostHog project observed 01.01.2027: Default project, EU ingestion host, IP anonymization enabled, no event received (ingested_event=false). The release 32 source installs a consent-gated HTML SDK on the published preview host only. The client ingestion token is public SDK configuration, not an account API credential; no personal access token is stored. Local browser choice can be changed through the footer. The first actual consented event must be verified before reporting analytics operational.
 
-Proposed measurement (event names, not installed):
+Measurement (implemented in prototype unless described as future):
 | Event | When | Allowed dimensions |
 |---|---|---|
-| $pageview | Once per actual page visit after opt-in | page_id, language, sanitized campaign/referrer category |
+| $pageview / $pageleave | One page view after opt-in, page leave when SDK can deliver | page_id, language, source_group, preview, test_visit; sanitized path |
 | section_opened | Explicit click to a key service | section_id, language |
-| charter_search_prepared | Successful local search/preparation | sailing area code, yacht type category, skipper mode, language |
+| charter_search_prepared | Successful local search/preparation | page_id, language only; no form input values |
 | enquiry_prepared | Local preview only, not a lead | service, language |
 | enquiry_submitted | Backend accepted actual enquiry in future production | service, language; no customer identifier |
-| tool_exported | Confirmed export initiated | tool_id, format, language |
-| media_opened | Video player or original article deliberately opened | publication_id, format, language |
+| tool_export_requested | Explicit export click; not verified completion | tool_id, format, language |
+| media_opened | Video player or known original article/channel deliberately opened | fixed publication_id, format, language |
+| first_step_completed | Local recommendation calculated | page_id and language only |
 | booking_confirmed | Future backend confirms booking | region/category only; no booking ID, price detail or crew data |
 
-No session replay, free-text autocapture, personal identifiers, contact fields, search strings, full URL query strings, qualification or crew-list fields in the initial measurement design. Assess technical and privacy settings before enabling. Use consent-aware controls and provide a user-accessible preference reset. Test with the user’s browser; do not generate simulated real lead events. Review authorized URLs and test/office traffic filters. Configure production analytics only after acceptance.
+No session replay, free-text autocapture, personal identifiers, contact fields, search strings, full URL query strings, qualification or crew-list fields in the initial measurement design. Assess technical and privacy settings before enabling. Consent-aware controls and preference reset implemented. The SDK before_send gate drops unknown events and all non-allowlisted properties, with a sanitized current URL. The preview/test_visit properties distinguish test and prototype activity; passing ah_test=1 marks the consented browser session as a test. Test with the user’s browser; no simulated real lead events. Review authorized URLs and test/office traffic filters. Confirm initial live event and properties, then configure reporting and review privacy/retention prior to production.
 
 ## 4. SEO preparation — preview
 Each of the 15 existing templates gets an English static description and localized title, description and social metadata at runtime. Preview routes remain shareable but declare noindex,follow (not access control). This is intentional: no search-engine launch while services and production domain are unsettled. The current JS query-language design does not yet deliver three distinct prerendered language documents; no indexing guarantee or search ranking is claimed. Final domain and URL scheme must be confirmed before canonical and hreflang generation.
